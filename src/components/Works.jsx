@@ -4,10 +4,15 @@ import { featured } from "../data/projects";
 import { Showcase } from "./Preview";
 
 // Har bir karta markazdan uzoqligiga qarab 3D egiladi — "bukilgan ekran" galereyasi.
-function curve(cards, centerX, width) {
-  cards.forEach((card) => {
+function curve(list, centerX, width) {
+  const cards = Array.from(list);
+  // Avval hammasini o'lchaymiz, keyin yozamiz — layout thrashing bo'lmasin.
+  const centers = cards.map((card) => {
     const r = card.getBoundingClientRect();
-    const c = r.left + r.width / 2;
+    return r.left + r.width / 2;
+  });
+  cards.forEach((card, i) => {
+    const c = centers[i];
     const d = Math.max(-1.4, Math.min(1.4, (c - centerX) / (width * 0.62)));
     const rot = d * -26;
     const z = -Math.pow(Math.abs(d), 1.3) * 260;
@@ -30,6 +35,8 @@ export default function Works({ onOpen }) {
       if (reduced) return undefined;
       const cards = gsap.utils.toArray(".wk-card", track.current);
       const getDist = () => track.current.scrollWidth - window.innerWidth;
+      const bar = root.current.querySelector(".wk-progress i");
+      let lastIdx = -1;
       const tween = gsap.to(track.current, {
         x: () => -getDist(),
         ease: "none",
@@ -43,8 +50,9 @@ export default function Works({ onOpen }) {
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             curve(cards, window.innerWidth / 2, window.innerWidth);
-            setIdx(Math.min(cards.length - 1, Math.round(self.progress * (cards.length - 1))));
-            gsap.set(".wk-progress i", { scaleX: self.progress });
+            const n = Math.min(cards.length - 1, Math.round(self.progress * (cards.length - 1)));
+            if (n !== lastIdx) { lastIdx = n; setIdx(n); }
+            if (bar) bar.style.transform = `scaleX(${self.progress})`;
           },
           onRefresh: () => curve(cards, window.innerWidth / 2, window.innerWidth),
         },

@@ -107,15 +107,19 @@ export default function About() {
             anticipatePin: 1,
           },
         });
-        tl.fromTo(
-          ".ab-card",
-          { clipPath: desktop ? "inset(26% 34% 26% 34% round 28px)" : "inset(30% 14% 30% 14% round 24px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 }
-        )
-          .fromTo(".ab-card img", { scale: 1.5, yPercent: 10 }, { scale: 1, yPercent: 0, ease: "power2.inOut", duration: 1 }, 0)
-          .to(".ab-card-title", { scale: 2.4, autoAlpha: 0, ease: "power2.in", duration: 0.55 }, 0.1)
-          .fromTo(".ab-shade", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.6)
-          .fromTo(".ab-content > *", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.4 }, 0.75)
+        // Rasm butun ekranga cho'zilmaydi: alohida ramkada yon tomondan
+        // 3D burilib, pastdan yuqoriga ochiladi. Faqat transform/opacity va
+        // kichik ramkadagi clip-path — scroll silliq qoladi.
+        tl.to(".ab-card-title", { yPercent: -40, scale: 0.85, autoAlpha: 0, ease: "power2.in", duration: 0.45 }, 0)
+          .fromTo(
+            ".ab-photo",
+            { clipPath: "inset(100% 0% 0% 0% round 24px)", rotateY: desktop ? -28 : 0, rotateZ: desktop ? 4 : -3, xPercent: desktop ? 18 : 0, yPercent: desktop ? 0 : 12 },
+            { clipPath: "inset(0% 0% 0% 0% round 24px)", rotateY: 0, rotateZ: 0, xPercent: 0, yPercent: 0, ease: "power3.out", duration: 0.8 },
+            0.15
+          )
+          .fromTo(".ab-photo img", { scale: 1.18, yPercent: 6 }, { scale: 1, yPercent: 0, ease: "power3.out", duration: 0.9 }, 0.15)
+          .fromTo(".ab-shade", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.3)
+          .fromTo(".ab-content > *", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.07, duration: 0.4 }, 0.5)
           .to({}, { duration: 0.35 });
         gsap.to(".ab-tex", {
           rotate: 12,
@@ -136,8 +140,10 @@ export default function About() {
         </div>
 
         <div className="ab-card">
-          <img src="/img/asadbek-casual.webp" alt="Baxromjonov Asadbek ish joyida" width="1000" height="1333" loading="lazy" />
           <div className="ab-shade" />
+          <div className="ab-photo">
+            <img src="/img/asadbek-casual.webp" alt="Baxromjonov Asadbek ish joyida" width="960" height="1280" loading="lazy" decoding="async" />
+          </div>
           <h2 className="ab-card-title" aria-hidden="true">Men<br />haqimda</h2>
           <div className="ab-content">
             <p className="eyebrow">Men haqimda</p>

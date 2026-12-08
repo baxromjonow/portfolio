@@ -220,33 +220,42 @@
   clip-path: inset(0 0 0 0);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ab-card {
-    clip-path: inset(26% 34% 26% 34% round 28px);
+  .ab-photo {
+    clip-path: inset(100% 0 0 0 round 24px);
   }
   .ab-shade,
   .ab-content > * {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: no-preference) and (max-width: 819px) {
-  .ab-card {
-    clip-path: inset(30% 14% 30% 14% round 24px);
-  }
-}
-.ab-card img {
-  transform-origin: 50% 32%;
+/* Rasm o'z ramkasida: o'ng tomonda, vertikal markazda. */
+.ab-photo {
   position: absolute;
-  inset: 0;
+  /* GSAP CSS "translate"ni tozalab yuboradi, shuning uchun markaz top bilan hisoblanadi. */
+  --abw: min(34vw, 460px, calc(76svh * 0.75));
+  top: calc(50% - var(--abw) * 2 / 3);
+  right: max(var(--gutter), 5vw);
+  width: var(--abw);
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0 round 24px);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform-origin: 100% 50%;
+  will-change: transform, clip-path;
+}
+.ab-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 25%;
   filter: grayscale(0.35) contrast(1.05);
+  transform-origin: 50% 30%;
 }
 .ab-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8, 9, 12, 0.92) 0%, rgba(8, 9, 12, 0.72) 42%, rgba(8, 9, 12, 0.1) 75%);
+  background: linear-gradient(90deg, rgba(8, 9, 12, 0.88) 0%, rgba(8, 9, 12, 0.6) 45%, rgba(8, 9, 12, 0.15) 80%);
 }
 .ab-card-title {
   position: absolute;
@@ -273,7 +282,7 @@
   position: absolute;
   left: max(var(--gutter), env(safe-area-inset-left, 0px));
   bottom: clamp(32px, 8vh, 90px);
-  width: min(600px, calc(100% - 2 * var(--gutter)));
+  width: min(600px, calc(100% - 2 * var(--gutter)), calc(100% - min(34vw, 460px, calc(76svh * 0.75)) - max(var(--gutter), 5vw) - var(--gutter) - 40px));
   color: var(--fg);
 }
 .ab-content h3 {
@@ -323,9 +332,27 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.06);
 }
 @media (max-width: 819px) {
+  .ab-photo {
+    --abw: min(42vw, 230px, calc(30svh * 0.75));
+    top: calc(76px + env(safe-area-inset-top, 0px));
+    right: var(--gutter);
+    border-radius: 18px;
+    transform-origin: 50% 100%;
+  }
+  /* Telefonda sarlavha rasm ustidan o'tadi — pastki qismi qoraytiriladi. */
+  .ab-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(8, 9, 12, 0.85) 100%);
+    pointer-events: none;
+  }
+  .ab-content {
+    width: calc(100% - 2 * var(--gutter));
+  }
   .ab-shade {
     background: linear-gradient(0deg, rgba(8, 9, 12, 0.96) 0%, rgba(8, 9, 12, 0.85) 45%, rgba(8, 9, 12, 0.15) 80%);
   }
@@ -548,8 +575,15 @@
 .wk-hit .pv-window {
   box-shadow: 0 40px 80px -30px rgba(11, 12, 16, 0.45);
 }
-.wk-hit .pv-window {
-  filter: brightness(calc(1 - var(--dim) * 0.35));
+/* Filter o'rniga qora parda: har kadrda katta blokni qayta chizmaydi. */
+.wk-hit .pv-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  opacity: calc(var(--dim, 0) * 0.35);
+  pointer-events: none;
 }
 .wk-cap {
   display: grid;
@@ -698,13 +732,15 @@ a.wk-link:hover {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 18px;
-  transition: opacity 0.5s, filter 0.5s;
-  opacity: 0.38;
-  filter: saturate(0.4);
+  transition: opacity 0.5s;
+  opacity: 0.32;
 }
 .bt-card.is-front {
   opacity: 1;
-  filter: none;
+}
+/* Orqadagi kartalarning ichki animatsiyalari to'xtaydi — GPU bo'shaydi. */
+.bt-card:not(.is-front) * {
+  animation-play-state: paused !important;
 }
 .bt-card .pv-window {
   height: 100%;
@@ -1859,14 +1895,21 @@ a.ix-url:hover {
   transform-style: preserve-3d;
   will-change: transform;
 }
-.hero-photo::after {
-  content: "";
+.hero-glare {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.22), transparent 30%);
+  will-change: transform;
+}
+.hero-photo img {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.28), transparent 55%);
-  mix-blend-mode: overlay;
 }
-h2.display {
-  will-change: transform;
+.hero-photo .hero-color {
+  filter: none;
+  opacity: 0;
 }

@@ -33,7 +33,7 @@ export default function Journey() {
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray(".jr-card");
       const bgs = gsap.utils.toArray(".jr-bg span");
-      gsap.set(cards.slice(1), { yPercent: 60, autoAlpha: 0, filter: "blur(10px)" });
+      gsap.set(cards.slice(1), { yPercent: 60, autoAlpha: 0 });
       gsap.set(bgs.slice(1), { autoAlpha: 0, xPercent: 30 });
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -46,9 +46,9 @@ export default function Journey() {
         },
       });
       for (let i = 1; i < cards.length; i++) {
-        tl.to(cards[i - 1], { yPercent: -60, autoAlpha: 0, filter: "blur(10px)", duration: 1 })
+        tl.to(cards[i - 1], { yPercent: -60, autoAlpha: 0, duration: 1 })
           .to(bgs[i - 1], { xPercent: -30, autoAlpha: 0, duration: 1 }, "<")
-          .to(cards[i], { yPercent: 0, autoAlpha: 1, filter: "blur(0px)", duration: 1 }, "<0.3")
+          .to(cards[i], { yPercent: 0, autoAlpha: 1, duration: 1 }, "<0.3")
           .to(bgs[i], { xPercent: 0, autoAlpha: 1, duration: 1 }, "<")
           .to(".jr-dots i", { "--p": i / (cards.length - 1), duration: 1 }, "<")
           .to({}, { duration: 0.6 });
