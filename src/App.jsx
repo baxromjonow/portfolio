@@ -18,6 +18,7 @@ import StudentWorks from "./components/StudentWorks";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
+import FX from "./components/FX";
 
 const HASH = "ish-";
 
@@ -90,6 +91,7 @@ export default function App() {
       </main>
       <Footer />
       <ProjectModal id={openId} onClose={close} onNav={nav} />
+      <FX />
     </>
   );
 }

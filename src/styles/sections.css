@@ -219,7 +219,7 @@
   overflow: hidden;
   clip-path: inset(0 0 0 0);
 }
-@media not all /* MOTION OFF: asli (prefers-reduced-motion: no-preference) */ {
+@media (prefers-reduced-motion: no-preference) {
   .ab-card {
     clip-path: inset(26% 34% 26% 34% round 28px);
   }
@@ -228,7 +228,7 @@
     opacity: 0;
   }
 }
-@media not all /* MOTION OFF: asli (prefers-reduced-motion: no-preference) and (max-width: 819px) */ {
+@media (prefers-reduced-motion: no-preference) and (max-width: 819px) {
   .ab-card {
     clip-path: inset(30% 14% 30% 14% round 24px);
   }
@@ -264,7 +264,7 @@
   color: #fff;
   text-shadow: 0 6px 40px rgba(0, 0, 0, 0.6);
 }
-@media all /* MOTION OFF: asli (prefers-reduced-motion: reduce) */ {
+@media (prefers-reduced-motion: reduce) {
   .ab-card-title {
     display: none;
   }
@@ -1133,7 +1133,7 @@ a.ix-url:hover {
   transform: scaleX(var(--p));
   transform-origin: left;
 }
-@media all /* MOTION OFF: asli (prefers-reduced-motion: reduce) */ {
+@media (prefers-reduced-motion: reduce) {
   .jr-stage {
     height: auto;
     padding-block: 120px;
@@ -1247,7 +1247,7 @@ a.ix-url:hover {
     height: 50svh;
   }
 }
-@media all /* MOTION OFF: asli (prefers-reduced-motion: reduce) */ {
+@media (prefers-reduced-motion: reduce) {
   .mo-stage {
     height: auto;
   }
@@ -1842,4 +1842,31 @@ a.ix-url:hover {
   .pm-nav span {
     display: none;
   }
+}
+
+/* ══════════════ HERO FX: 3D va nur ══════════════ */
+.hero-title {
+  perspective: 1400px;
+}
+.hero-title .ch {
+  perspective: 700px;
+}
+.hero-title .ch > span {
+  display: inline-block;
+  will-change: transform;
+}
+.hero-photo {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.28), transparent 55%);
+  mix-blend-mode: overlay;
+}
+h2.display {
+  will-change: transform;
 }

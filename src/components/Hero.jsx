@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, ScrollTrigger, prefersReduced, scrollToId, useIsoLayoutEffect } from "../lib/motion";
+import { gsap, ScrollTrigger, prefersReduced, isTouch, scrollToId, useIsoLayoutEffect } from "../lib/motion";
 import { projects } from "../data/projects";
 
 const live = projects.filter((p) => p.url).length;
@@ -19,11 +19,53 @@ export default function Hero({ ready }) {
     const ctx = gsap.context(() => {
       if (!reduced) {
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-        tl.from(".hero-l1 .ch > span", { yPercent: 115, duration: 1.1, stagger: 0.045 })
-          .from(".hero-l2 .ch > span", { yPercent: 115, duration: 1.1, stagger: 0.03 }, 0.12)
-          .from(".hero-photo", { clipPath: "inset(100% 0 0 0)", duration: 1.3, ease: "expo.out" }, 0.2)
-          .from(".hero-photo img", { scale: 1.35, duration: 1.6, ease: "expo.out" }, 0.2)
-          .from(".hero-meta > *", { y: 24, autoAlpha: 0, stagger: 0.07, duration: 0.9 }, 0.55);
+        tl.from(".hero-l1 .ch > span", {
+          yPercent: 130, rotateX: -95, rotateZ: 8, filter: "blur(14px)",
+          transformOrigin: "50% 100%", duration: 1.4, stagger: { each: 0.05, from: "start" },
+        })
+          .from(".hero-l2 .ch > span", {
+            yPercent: -130, rotateX: 95, rotateZ: -8, filter: "blur(14px)",
+            transformOrigin: "50% 0%", duration: 1.4, stagger: { each: 0.035, from: "end" },
+          }, 0.1)
+          .from(".hero-photo", { clipPath: "inset(50% 50% 50% 50% round 14px)", rotate: -10, duration: 1.5, ease: "expo.out" }, 0.25)
+          .from(".hero-photo img", { scale: 1.8, rotate: 8, duration: 1.8, ease: "expo.out" }, 0.25)
+          .from(".hero-grid", { autoAlpha: 0, scale: 1.3, duration: 2, ease: "expo.out" }, 0)
+          .from(".hero-meta > *", { y: 60, autoAlpha: 0, filter: "blur(8px)", stagger: 0.09, duration: 1.1 }, 0.6)
+          .from(".hero-facts b", {
+            textContent: 0, duration: 1.6, ease: "power2.out", snap: { textContent: 1 }, stagger: 0.15,
+          }, 0.8)
+          .from(".hero-ticker", { yPercent: 100, autoAlpha: 0, duration: 1 }, 0.9);
+
+        // Harflar ustiga kelganda sakraydi.
+        root.current.querySelectorAll(".hero-title .ch > span").forEach((el) => {
+          const jump = () => {
+            if (gsap.isTweening(el)) return;
+            gsap.timeline()
+              .to(el, { yPercent: -22, rotate: gsap.utils.random(-12, 12), scaleY: 1.12, duration: 0.25, ease: "power2.out" })
+              .to(el, { yPercent: 0, rotate: 0, scaleY: 1, duration: 0.9, ease: "elastic.out(1.1, 0.3)" });
+          };
+          el.addEventListener("pointerenter", jump);
+        });
+
+        // Portret sichqonchaga qarab 3D buriladi, nur effekti ergashadi.
+        if (!isTouch()) {
+          const photo = root.current.querySelector(".hero-photo");
+          const rx = gsap.quickTo(photo, "rotationX", { duration: 0.8, ease: "power3" });
+          const ry = gsap.quickTo(photo, "rotationY", { duration: 0.8, ease: "power3" });
+          const l1 = gsap.quickTo(".hero-l1", "x", { duration: 1.2, ease: "power3" });
+          const l2 = gsap.quickTo(".hero-l2", "x", { duration: 1.2, ease: "power3" });
+          const onMove = (e) => {
+            const nx = e.clientX / window.innerWidth - 0.5;
+            const ny = e.clientY / window.innerHeight - 0.5;
+            rx(ny * -22);
+            ry(nx * 26);
+            l1(nx * -40);
+            l2(nx * 40);
+            photo.style.setProperty("--gx", `${(nx + 0.5) * 100}%`);
+            photo.style.setProperty("--gy", `${(ny + 0.5) * 100}%`);
+          };
+          root.current.addEventListener("pointermove", onMove);
+        }
       }
 
       // Scroll: ism ikki tomonga tarqaladi, portret yaqinlashadi.
