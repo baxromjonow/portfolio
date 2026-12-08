@@ -5,6 +5,10 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: "power3.out" });
+// Telefonda manzil satri yashirinib/chiqqanda butun sahifa qayta hisoblanmasin
+// (bu telefonda "qotish"ning asosiy sababi), tez scroll oxirida animatsiyalar darhol joyiga tushsin.
+ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.defaults({ fastScrollEnd: true });
 
 export { gsap, ScrollTrigger };
 

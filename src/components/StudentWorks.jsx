@@ -16,8 +16,15 @@ export default function StudentWorks() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
-  const [progress, setProgress] = useState(0);
+  // Progress chizig'i to'g'ridan-to'g'ri DOM orqali yangilanadi —
+  // har kadrda React qayta render qilmaydi.
+  const bars = useRef([]);
+  const setProgress = (p) => {
+    bars.current.forEach((b, k) => b && (b.style.transform = `scaleX(${k === iRef.current ? p : 0})`));
+  };
+  const iRef = useRef(0);
   const cur = studentProjects[i];
+  iRef.current = i;
 
   const stop = useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -116,7 +123,7 @@ export default function StudentWorks() {
                 <span>{String(k + 1).padStart(2, "0")}</span>
                 <b>{p.title}</b>
                 <em>{p.type}</em>
-                <i style={{ transform: `scaleX(${k === i ? progress : 0})` }} />
+                <i ref={(el) => (bars.current[k] = el)} style={{ transform: "scaleX(0)" }} />
               </button>
             ))}
           </div>

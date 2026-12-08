@@ -19,6 +19,8 @@ function curve(list, centerX, width) {
     const s = 1 - Math.abs(d) * 0.06;
     card.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg) scale(${s.toFixed(3)})`;
     card.style.setProperty("--dim", Math.min(1, Math.abs(d)).toFixed(3));
+    // Ekrandan uzoq kartalarning ichki animatsiyalari to'xtatiladi.
+    card.classList.toggle("is-far", Math.abs(d) > 0.95);
   });
 }
 

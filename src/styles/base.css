@@ -494,33 +494,6 @@ button {
   box-shadow: 0 0 16px rgba(46, 107, 255, 0.8);
   pointer-events: none;
 }
-.fx-dot,
-.fx-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 300;
-  pointer-events: none;
-  border-radius: 50%;
-  opacity: 0;
-  mix-blend-mode: difference;
-}
-.has-fx-cursor .fx-dot,
-.has-fx-cursor .fx-ring {
-  opacity: 1;
-}
-.fx-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: #fff;
-}
-.fx-ring {
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border: 1.5px solid #fff;
-}
 .fx-ripples {
   position: fixed;
   inset: 0;
@@ -539,19 +512,8 @@ button {
   background: radial-gradient(circle, rgba(46, 107, 255, 0.35), transparent 70%);
   will-change: transform, opacity;
 }
-.has-fx-cursor,
-.has-fx-cursor body,
-.has-fx-cursor a,
-.has-fx-cursor button {
-  cursor: none;
-}
 /* Magnit tugmalar transformni GSAP orqali oladi. */
-.has-fx-cursor .btn {
+.no-touch .btn {
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
-@media (pointer: coarse) {
-  .fx-dot,
-  .fx-ring {
-    display: none;
-  }
-}
+

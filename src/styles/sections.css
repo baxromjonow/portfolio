@@ -1913,3 +1913,8 @@ a.ix-url:hover {
   filter: none;
   opacity: 0;
 }
+
+/* Galereyada markazdan uzoq kartalar ichidagi animatsiyalar pauzada. */
+.wk-card.is-far * {
+  animation-play-state: paused !important;
+}

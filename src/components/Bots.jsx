@@ -8,6 +8,7 @@ export default function Bots({ onOpen }) {
   const root = useRef(null);
   const live = useLive();
   const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
   // 4 ta bot halqada siyrak ko'rinmasligi uchun halqa 2 marta takrorlanadi (8 ta karta).
   const ring = [...bots, ...bots];
   const step = 360 / ring.length;
@@ -26,7 +27,10 @@ export default function Bots({ onOpen }) {
           pin: true,
           anticipatePin: 1,
           snap: { snapTo: 1 / (bots.length - 1), duration: { min: 0.2, max: 0.6 }, ease: "power2.inOut" },
-          onUpdate: (self) => setActive(Math.round(self.progress * (bots.length - 1))),
+          onUpdate: (self) => {
+            const n = Math.round(self.progress * (bots.length - 1));
+            if (n !== activeRef.current) { activeRef.current = n; setActive(n); }
+          },
         },
       });
       gsap.from(".bt-title span", {

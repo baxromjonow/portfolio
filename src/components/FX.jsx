@@ -4,14 +4,12 @@ import { gsap, ScrollTrigger, prefersReduced, isTouch } from "../lib/motion";
 // Butun sayt bo'ylab ishlaydigan effektlar. Hammasi faqat transform va
 // opacity bilan ishlaydi (filter/blur/clip-path yo'q) — scroll silliq qoladi.
 // • tepada scroll progress chizig'i
-// • kompyuterda: o'z kursor + magnit tugmalar
+// • kompyuterda: magnit tugmalar
 // • telefonda: bosilgan joydan to'lqin (ripple) + tugma/kartalar siqilishi
 // • scroll tezligiga qarab sarlavhalar egiladi, hero ticker tezlashadi
 // • bo'lim sarlavhalari 3D burilib ochiladi
 export default function FX() {
   const bar = useRef(null);
-  const dot = useRef(null);
-  const ring = useRef(null);
   const ripples = useRef(null);
 
   useEffect(() => {
@@ -87,30 +85,8 @@ export default function FX() {
     });
 
     if (!isTouch()) {
-      // ── Kursor ──
-      document.documentElement.classList.add("has-fx-cursor");
-      const xd = gsap.quickTo(dot.current, "x", { duration: 0.12, ease: "power3" });
-      const yd = gsap.quickTo(dot.current, "y", { duration: 0.12, ease: "power3" });
-      const xr = gsap.quickTo(ring.current, "x", { duration: 0.5, ease: "power3" });
-      const yr = gsap.quickTo(ring.current, "y", { duration: 0.5, ease: "power3" });
-      const HOT = "a, button, [role='button'], input, textarea, select, label, .wk-card, .ix-card";
-      let hot = false;
-      on(window, "pointermove", (e) => {
-        xd(e.clientX); yd(e.clientY); xr(e.clientX); yr(e.clientY);
-      }, { passive: true });
-      on(window, "pointerover", (e) => {
-        const h = !!e.target.closest?.(HOT);
-        if (h === hot) return;
-        hot = h;
-        gsap.to(ring.current, { scale: h ? 1.9 : 1, backgroundColor: h ? "rgba(255,255,255,1)" : "rgba(255,255,255,0)", duration: 0.35, ease: "power3.out" });
-        gsap.to(dot.current, { scale: h ? 0 : 1, duration: 0.25 });
-      }, { passive: true });
-      on(window, "pointerdown", () => gsap.to(ring.current, { scale: hot ? 1.5 : 0.7, duration: 0.2 }));
-      on(window, "pointerup", () => gsap.to(ring.current, { scale: hot ? 1.9 : 1, duration: 0.6, ease: "elastic.out(1, 0.4)" }));
-      on(document, "pointerleave", () => gsap.to([dot.current, ring.current], { autoAlpha: 0, duration: 0.3 }));
-      on(document, "pointerenter", () => gsap.to([dot.current, ring.current], { autoAlpha: 1, duration: 0.3 }));
-      cleanups.push(() => document.documentElement.classList.remove("has-fx-cursor"));
-
+      document.documentElement.classList.add("no-touch");
+      cleanups.push(() => document.documentElement.classList.remove("no-touch"));
       // ── Magnit tugmalar (o'lcham faqat kirishda o'qiladi) ──
       document.querySelectorAll(".btn, .nav-links a, .ft-top, .ct-links a").forEach((el) => {
         const k = el.classList.contains("btn") ? 0.4 : 0.25;
@@ -166,8 +142,6 @@ export default function FX() {
   return (
     <>
       <div className="fx-progress" ref={bar} aria-hidden="true" />
-      <div className="fx-dot" ref={dot} aria-hidden="true" />
-      <div className="fx-ring" ref={ring} aria-hidden="true" />
       <div className="fx-ripples" ref={ripples} aria-hidden="true" />
     </>
   );

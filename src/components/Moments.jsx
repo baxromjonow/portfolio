@@ -16,6 +16,7 @@ const tilt = [-5, 4, -2, 6, -4, 3];
 export default function Moments() {
   const root = useRef(null);
   const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
 
   useIsoLayoutEffect(() => {
     if (prefersReduced()) return undefined;
@@ -29,7 +30,10 @@ export default function Moments() {
           scrub: 0.7,
           pin: true,
           anticipatePin: 1,
-          onUpdate: (self) => setActive(Math.min(items.length - 1, Math.floor(self.progress * items.length * 0.999))),
+          onUpdate: (self) => {
+            const n = Math.min(items.length - 1, Math.floor(self.progress * items.length * 0.999));
+            if (n !== activeRef.current) { activeRef.current = n; setActive(n); }
+          },
         },
       });
       cards.slice(0, -1).forEach((card, i) => {
